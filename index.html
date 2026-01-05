@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- displays site properly based on user's device -->
+
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="32x32"
+      href="./images/favicon-32x32.png"
+    />
+
+    <!-- Google Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Overpass:ital,wght@0,100..900;1,100..900&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="./css/reset.css" />
+    <link rel="stylesheet" href="./css/style.css" />
+
+    <title>Frontend Mentor | Interactive rating component</title>
+    <script defer src="./js/main.js"></script>
+  </head>
+  <body>
+    <main>
+      <div class="card">
+        <div class="card__container">
+          <div class="card__image">
+            <img src="./images/icon-star.svg" alt="" class="card__icon" />
+          </div>
+
+          <h1 class="card__title">How did we do?</h1>
+          <p class="card__text">
+            Please let us know how we did with your support request. All
+            feedback is appreciated to help us improve our offering!
+          </p>
+          <form class="card__form" id="card__form" novalidate>
+            <div class="card__rating-group">
+              <div class="card__rating">
+                <input
+                  type="radio"
+                  name="rating"
+                  id="r1"
+                  value="1"
+                  class="card__rating-input"
+                  required
+                />
+                <label for="r1" class="card__rating-label">1</label>
+              </div>
+              <div class="card__rating">
+                <input
+                  type="radio"
+                  name="rating"
+                  id="r2"
+                  value="2"
+                  class="card__rating-input"
+                  required
+                />
+                <label for="r2" class="card__rating-label">2</label>
+              </div>
+              <div class="card__rating">
+                <input
+                  type="radio"
+                  name="rating"
+                  id="r3"
+                  value="3"
+                  class="card__rating-input"
+                  required
+                />
+                <label for="r3" class="card__rating-label">3</label>
+              </div>
+              <div class="card__rating">
+                <input
+                  type="radio"
+                  name="rating"
+                  id="r4"
+                  value="4"
+                  class="card__rating-input"
+                  required
+                />
+                <label for="r4" class="card__rating-label">4</label>
+              </div>
+              <div class="card__rating">
+                <input
+                  type="radio"
+                  name="rating"
+                  id="r5"
+                  value="5"
+                  class="card__rating-input"
+                  required
+                />
+                <label for="r5" class="card__rating-label">5</label>
+              </div>
+            </div>
+            <button class="card__button">submit</button>
+          </form>
+
+          <!-- Thank you Page -->
+          <div class="card__thankyou" id="card__thankyou">
+            <img
+              src="./images/illustration-thank-you.svg"
+              alt=""
+              class="card__thankyou-image"
+            />
+            <p class="card__thankyou-result">
+              You selected <span class="user-input">4</span> out of 5
+            </p>
+            <p class="card__thankyou-message">Thank you!</p>
+            <p class="card__thankyou-text">
+              We appreciate you taking the time to give a rating. If you ever
+              need more support, don’t hesitate to get in touch!
+            </p>
+          </div>
+        </div>
+      </div>
+    </main>
+  </body>
+</html>

@@ -1,0 +1,230 @@
+// Breakpoints
+$breakpoints: (
+  mobile: 375px,
+  tablet: 768px,
+  desktop: 1440px,
+);
+
+// Mixin
+@mixin mq($device) {
+  @media (min-width: map-get($breakpoints, $device)) {
+    @content;
+  }
+}
+
+// Color
+$white: #fff;
+$black: #000;
+$grey500: #969fad;
+$grey900: #262e38;
+$grey950: #131518;
+$orange500: #fc7614;
+$grey-icon-bg: #3b3b3b;
+
+// Typography
+$font-size-base: 0.875rem; // 14px
+$font-weight-regular: 400;
+$font-weight-bold: 700;
+$font-family: "Overpass", sans-serif;
+
+body {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  font-size: $font-size-base;
+  font-weight: $font-weight-regular;
+  font-family: $font-family;
+}
+
+main {
+  padding-top: 9.56rem; // for perfect pixel
+  background: $grey950;
+  height: 100vh;
+
+  @include mq(tablet) {
+    padding-top: 12rem;
+  }
+}
+
+.card {
+  max-width: 20.44rem;
+  width: 100%;
+  margin: 0 auto;
+  background: $grey900;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.5rem;
+  padding: 1.78rem 0;
+  border-radius: 1.5rem;
+
+  @include mq(tablet) {
+    max-width: 25.75rem;
+    padding: 2rem 0;
+  }
+}
+
+.card__container {
+  max-width: 17.44rem;
+  width: 100%;
+
+  @include mq(tablet) {
+    max-width: 21.94rem;
+  }
+}
+
+.card__image {
+  width: 40px;
+  height: 40px;
+  background: $grey-icon-bg;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  @include mq(tablet) {
+    width: 48px;
+    height: 48px;
+  }
+}
+
+.card__title {
+  color: $white;
+  font-size: 1.5rem;
+  font-weight: $font-weight-bold;
+  line-height: 1.25;
+  margin-top: 1.5rem;
+
+  @include mq(tablet) {
+    font-size: 1.75rem;
+    margin-top: 2rem;
+  }
+}
+
+.card__text {
+  color: $grey500;
+  line-height: 1.57;
+  margin-top: 1rem;
+
+  @include mq(tablet) {
+    line-height: 1.6;
+  }
+}
+
+.card__form {
+  margin-top: 1rem;
+}
+
+.card__rating-group {
+  display: flex;
+  justify-content: space-between;
+}
+
+.card__rating {
+  position: relative;
+}
+
+.card__rating-input {
+  position: absolute;
+  opacity: 0;
+  cursor: pointer;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.card__rating-input:checked + .card__rating-label {
+  background-color: $white;
+  color: $grey950;
+}
+
+.card__rating-label {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: $grey500;
+  background: $grey-icon-bg;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  cursor: pointer;
+  font-weight: $font-weight-bold;
+  transition: all 0.3s ease;
+
+  @include mq(tablet) {
+    width: 51px;
+    height: 51px;
+  }
+
+  &:hover {
+    background: $orange500;
+    color: $grey950;
+  }
+}
+
+.card__button {
+  color: $grey950;
+  background: $orange500;
+  width: 100%;
+  border-radius: 2rem;
+  text-align: center;
+  cursor: pointer;
+  font-weight: $font-weight-bold;
+  padding: 1rem 0;
+  text-transform: uppercase;
+  margin-top: 1.5rem;
+  transition: all 0.3s ease;
+  letter-spacing: 1.87px;
+  line-height: 1.29;
+
+  @include mq(tablet) {
+    letter-spacing: 0.17px;
+    line-height: 1.71;
+    font-size: 1.125rem;
+  }
+
+  &:hover {
+    background: $white;
+  }
+
+  &:active {
+    transform: scale(0.98);
+  }
+}
+
+// --------------------
+// thankyou.html
+// --------------------
+.card__thankyou {
+  display: none;
+  text-align: center;
+  padding: 2.25rem 0;
+}
+
+.card__thankyou-image {
+  display: block;
+  margin: 0 auto;
+}
+
+.card__thankyou-result {
+  color: $orange500;
+  background: $grey-icon-bg;
+  border-radius: 1rem;
+  display: inline-block;
+  margin-top: 1.5rem;
+  line-height: 1.57;
+  padding: 0.375rem 0.75rem;
+}
+
+.card__thankyou-message {
+  color: $white;
+  margin-top: 1.5rem;
+  font-weight: $font-weight-bold;
+  font-size: 1.5rem;
+  line-height: 1.25;
+}
+
+.card__thankyou-text {
+  color: $grey500;
+  margin-top: 1rem;
+  line-height: 1.57;
+}
